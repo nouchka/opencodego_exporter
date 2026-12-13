@@ -8,4 +8,10 @@ services:
       OPENCODE_API_KEY: ${OPENCODE_API_KEY:-change_me}
       REFRESH_INTERVAL: ${REFRESH_INTERVAL:-900}
       PORT: ${PORT:-8080}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "2", "--spider", "http://127.0.0.1:8080/metrics"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
     restart: unless-stopped

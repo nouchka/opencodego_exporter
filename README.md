@@ -79,6 +79,28 @@ docker run --rm -p 9951:8080 -e OPENCODE_API_KEY="$OPENCODE_API_KEY" opencodego_
 curl -s localhost:9951/metrics | grep opencode_go_
 ```
 
+### Healthcheck
+
+L'image embarque un healthcheck Docker :
+
+```dockerfile
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD wget -q -T 2 --spider http://127.0.0.1:8080/metrics || exit 1
+```
+
+`docker inspect -f '{{.State.Health.Status}}' opencodego_exporter` doit afficher
+`healthy`. Le `docker-compose.yml` du dépôt reprend la même commande.
+
+Deux pièges pour qui écrit son propre healthcheck :
+
+- l'image `python:3.13-alpine` n'a que le `wget` de BusyBox : il refuse les
+  options longues de GNU wget (`--quiet`, `--tries`, `--timeout`) et n'accepte
+  que `-q` et `-T <secondes>` ;
+- l'exporteur n'écoute **qu'en IPv4** (`0.0.0.0:8080`). Dans l'image,
+  `localhost` résout `::1` en premier : un healthcheck sur
+  `http://localhost:8080/metrics` échoue en « Connection refused » et le
+  conteneur passe `unhealthy`. Utilisez `127.0.0.1`.
+
 ## Run locally
 
 ```bash
