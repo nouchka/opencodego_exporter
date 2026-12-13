@@ -1,5 +1,6 @@
 services:
-  opencodego_exporter:
+  opencodego-exporter:
+    container_name: exporter-opencodego
     build: .
     image: opencodego_exporter:latest
     ports:
