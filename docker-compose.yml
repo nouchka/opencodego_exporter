@@ -1,0 +1,11 @@
+services:
+  opencodego_exporter:
+    build: .
+    image: opencodego_exporter:latest
+    ports:
+      - "9951:8080"
+    environment:
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-change_me}
+      REFRESH_INTERVAL: ${REFRESH_INTERVAL:-900}
+      PORT: ${PORT:-8080}
+    restart: unless-stopped
