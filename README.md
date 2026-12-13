@@ -69,6 +69,13 @@ docker run -d \
 ```
 
 Ou en local, avec `docker compose up -d` (le `docker-compose.yml` du dépôt).
+Le service compose s'appelle `opencodego-exporter` et le conteneur
+`exporter-opencodego` :
+
+```bash
+docker compose up -d
+docker inspect -f '{{.State.Health.Status}}' exporter-opencodego
+```
 
 ```bash
 # Build local
@@ -88,8 +95,9 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
     CMD wget -q -T 2 --spider http://127.0.0.1:8080/metrics || exit 1
 ```
 
-`docker inspect -f '{{.State.Health.Status}}' opencodego_exporter` doit afficher
-`healthy`. Le `docker-compose.yml` du dépôt reprend la même commande.
+`docker inspect -f '{{.State.Health.Status}}' exporter-opencodego` doit
+afficher `healthy` (ou `opencodego_exporter` pour l'exemple `docker run`
+ci-dessus). Le `docker-compose.yml` du dépôt reprend la même commande.
 
 Deux pièges pour qui écrit son propre healthcheck :
 
