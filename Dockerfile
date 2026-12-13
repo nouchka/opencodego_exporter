@@ -3,6 +3,7 @@
 FROM python:3.13-alpine
 
 ## CA racine pour les appels HTTPS vers opencode.ai.
+# hadolint ignore=DL3018
 RUN apk add --no-cache ca-certificates
 
 WORKDIR /app
